@@ -57,7 +57,7 @@ If you don't have Windows as your main system, you could try to run it as a [vir
 ```
 4. Add the blueprints from this repository:
 ```
-craft --add-blueprint-repository https://github.com/nextcloud/desktop-client-blueprints.git
+craft --add-blueprint-repository https://github.com/nextcloud/craft-blueprints-nextcloud.git
 ```
 5. Update craft:
 ```
