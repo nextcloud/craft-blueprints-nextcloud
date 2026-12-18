@@ -41,6 +41,8 @@ class subinfo(info.infoclass):
         if CraftCore.compiler.platform.isLinux:
             self.runtimeDependencies["kde/frameworks/tier1/kdbusaddons"] = None
             self.runtimeDependencies["libs/openvfs"] = None
+        if CraftCore.compiler.platform.isWindows:
+            self.buildDependencies["libs/qt6/qthttpserver"] = None
 
         self.runtimeDependencies["libs/openssl"] = None
 
