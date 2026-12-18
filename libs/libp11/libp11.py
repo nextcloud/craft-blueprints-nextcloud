@@ -15,6 +15,9 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
+        self.webpage = "https://github.com/OpenSC/libp11"
+        self.releaseManagerId = 1699
+
         for ver in ["libp11-0.4.12", "libp11-0.4.17", "libp11-0.4.20", "libp11-0.4.21"]:
             self.targets[ver] = f"https://github.com/OpenSC/libp11/releases/download/{ver}/{ver}.tar.gz"
             self.targetInstSrc[ver] = ver
@@ -41,7 +44,7 @@ class PackageMake(MakeFilePackageBase):
         self.subinfo.options.make.supportsMultijob = False
         self.subinfo.options.make.makeProgram = f"nmake.exe"
         self.subinfo.options.make.args += f"/f Makefile.mak OPENSSL_DIR=" + str(CraftCore.standardDirs.craftRoot())
-        if CraftCore.compiler.architecture == CraftCompiler.Architecture.x86_64:
+        if CraftCore.compiler.architecture.isX86_64:
              self.subinfo.options.make.args += f" BUILD_FOR=WIN64"
 
     def install(self):
