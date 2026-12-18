@@ -15,6 +15,9 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
+        self.webpage = "https://github.com/OpenSC/libp11"
+        self.releaseManagerId = 1699
+
         for ver in ["libp11-0.4.12", "libp11-0.4.17", "libp11-0.4.20", "libp11-0.4.21"]:
             self.targets[ver] = f"https://github.com/OpenSC/libp11/releases/download/{ver}/{ver}.tar.gz"
             self.targetInstSrc[ver] = ver
